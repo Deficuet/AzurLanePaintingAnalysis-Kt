@@ -7,6 +7,7 @@ data class Configurations(
     var pngCompressionLevel: Int = 7,
     var assetSystemRoot: String = "",
     var importMainBundlePath: String = "",
+    var defaultUnityVersion: String = "2022.3.62f3",
     val painting: PaintingSetting = PaintingSetting(),
     val face: FaceSetting = FaceSetting()
 ) {

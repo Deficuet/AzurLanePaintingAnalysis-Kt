@@ -47,6 +47,7 @@ class MainView: View("ALPA") {
     private var importFaceRootButton: Button by singleAssign()
     private var assetSystemRootLabel: TextField by singleAssign()
     private var importSysRootButton: Button by singleAssign()
+    private var defaultUnityVersionField: TextField by singleAssign()
 
     private var operationPanel: HBox by singleAssign()
 
@@ -203,6 +204,27 @@ class MainView: View("ALPA") {
                                 }
                                 importFileButton.isDisable = false
                                 isDisable = false
+                            }
+                        }
+                    }
+                    row {
+                        label("备用Unity版本：")
+                        defaultUnityVersionField = textfield(configurations.defaultUnityVersion) {
+                            minHeight = 24.0; minWidth = 245.0
+                            isDisable = true
+                        }
+                        button("修改") {
+                            gridpaneConstraints { marginLeft = 8.0 }
+                            minWidth = 64.0; minHeight = 24.0
+                            action {
+                                if (defaultUnityVersionField.isDisabled) {
+                                    this.text = "保存"
+                                    defaultUnityVersionField.isDisable = false
+                                } else {
+                                    this.text = "修改"
+                                    defaultUnityVersionField.isDisable = true
+                                    configurations.defaultUnityVersion = defaultUnityVersionField.text
+                                }
                             }
                         }
                     }

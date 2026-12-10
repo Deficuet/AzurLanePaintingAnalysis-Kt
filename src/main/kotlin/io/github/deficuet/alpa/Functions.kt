@@ -56,7 +56,8 @@ class Functions(private val gui: MainView): Closeable {
         val status = analyzePainting(
             importFile.toPath(),
             Path(configurations.assetSystemRoot),
-            dependencies
+            dependencies,
+            configurations.defaultUnityVersion
         )
         if (status is DependencyMissing) {
             runBlockingFX(gui) {
